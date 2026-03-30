@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2>SSE Log</h2>
+    <ul id="messages"></ul>
+
+    <script>
+      const eventSource = new EventSource("/stream");
+
+      eventSource.onmessage = function (event) {
+        const newElement = document.createElement("li");
+        newElement.textContent = event.data;
+        document.getElementById("messages").appendChild(newElement);
+      };
+
+      eventSource.onerror = function (error) {
+        console.error("SSE Error:", error);
+        const errorElement = document.createElement("li");
+        errorElement.textContent = "Connection error - readyState: " + eventSource.readyState;
+        errorElement.style.color = "red";
+        document.getElementById("messages").appendChild(errorElement);
+      };
+
+      eventSource.onopen = function () {
+        console.log("SSE connection opened");
+        const openElement = document.createElement("li");
+        openElement.textContent = "Connected to server";
+        openElement.style.color = "green";
+        document.getElementById("messages").appendChild(openElement);
+      };
+    </script>
+  </body>
+</html>
